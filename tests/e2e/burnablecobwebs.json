@@ -1,0 +1,1562 @@
+{
+ "version": 1,
+ "id": "burnablecobwebs",
+ "title": "Cobwebs burnt with flint and steel, three torches and a fire charge",
+ "description": "Pictures and a live check of burnablecobwebs.",
+ "mods": [
+  "burnablecobwebs"
+ ],
+ "mc_versions": [
+  "26.4.1"
+ ],
+ "strict_input": false,
+ "strict_logs": false,
+ "seed": "0x6D6172726F77",
+ "seed_u64": 120265299357559,
+ "viewport": [
+  1280,
+  720
+ ],
+ "gui_scale": 2,
+ "env": {
+  "ALSOFT_DRIVERS": "null"
+ },
+ "options": {
+  "tutorialStep": "none",
+  "narrator": 0,
+  "soundCategory_master": 0,
+  "guiScale": 2,
+  "overrideWidth": 1280,
+  "overrideHeight": 720,
+  "renderClouds": "false",
+  "graphicsMode": 1,
+  "bobView": false,
+  "fov": 70,
+  "gamma": 0.5,
+  "pauseOnLostFocus": false
+ },
+ "world": {
+  "name": "live_burnablecobwebs",
+  "preset": "superflat",
+  "mode": "creative",
+  "cheats": true,
+  "time": 6000,
+  "weather": "clear"
+ },
+ "preamble": [
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule send_command_feedback false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule command_block_output false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule show_advancement_messages false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule advance_time false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule advance_weather false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule spawn_mobs false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule spawn_phantoms false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule spawn_wandering_traders false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule spawn_patrols false"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamerule immediate_respawn true"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/time set 6000"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/weather clear 1000000"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/difficulty peaceful"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamemode creative @p"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/clear @p"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/kill @e[type=!minecraft:player]"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/recipe give @p *"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -16,
+     63,
+     -16
+    ],
+    "max": [
+     16,
+     63,
+     16
+    ],
+    "id": "minecraft:smooth_stone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -16,
+     64,
+     -16
+    ],
+    "max": [
+     16,
+     76,
+     16
+    ],
+    "id": "minecraft:air"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     0.5,
+     64,
+     0.5
+    ],
+    "yaw": 0,
+    "pitch": 15,
+    "dim": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 4
+   }
+  }
+ ],
+ "steps": [
+  {
+   "type": "wait_state",
+   "field": "client.ready",
+   "value": true,
+   "timeout_ms": 60000,
+   "poll_ms": 50
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 40
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 40
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 40
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 8 65 -8 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 8 65 -6 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 8 65 -4 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 8 65 -2 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 8 65 0 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamemode survival @p"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "give",
+    "id": "minecraft:flint_and_steel",
+    "count": 1
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "give",
+    "id": "minecraft:torch",
+    "count": 3
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "give",
+    "id": "minecraft:soul_torch",
+    "count": 3
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "give",
+    "id": "minecraft:copper_torch",
+    "count": 3
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "give",
+    "id": "minecraft:fire_charge",
+    "count": 3
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     8.5,
+     64,
+     -9.8
+    ],
+    "yaw": 0,
+    "pitch": 8,
+    "dim": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "click",
+    "x": 320,
+    "y": 180,
+    "button": 1,
+    "action": "tap",
+    "space": "gui"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 8
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 8 65 -8 minecraft:air run setblock -15 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 1
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     8.5,
+     64,
+     -7.8
+    ],
+    "yaw": 0,
+    "pitch": 8,
+    "dim": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "click",
+    "x": 320,
+    "y": 180,
+    "button": 1,
+    "action": "tap",
+    "space": "gui"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 8
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 8 65 -6 minecraft:air run setblock -14 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     8.5,
+     64,
+     -5.8
+    ],
+    "yaw": 0,
+    "pitch": 8,
+    "dim": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "click",
+    "x": 320,
+    "y": 180,
+    "button": 1,
+    "action": "tap",
+    "space": "gui"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 8
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 8 65 -4 minecraft:air run setblock -13 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 3
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     8.5,
+     64,
+     -3.8
+    ],
+    "yaw": 0,
+    "pitch": 8,
+    "dim": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "click",
+    "x": 320,
+    "y": 180,
+    "button": 1,
+    "action": "tap",
+    "space": "gui"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 8
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 8 65 -2 minecraft:air run setblock -12 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     8.5,
+     64,
+     -1.8
+    ],
+    "yaw": 0,
+    "pitch": 8,
+    "dim": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "click",
+    "x": 320,
+    "y": 180,
+    "button": 1,
+    "action": "tap",
+    "space": "gui"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 8
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 8 65 0 minecraft:air run setblock -11 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p hotbar.0 minecraft:flint_and_steel[damage=1] run setblock -10 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p hotbar.1 minecraft:torch[count=3] run setblock -9 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if items entity @p hotbar.4 minecraft:fire_charge[count=2] run setblock -8 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute unless block 8 65 -8 minecraft:fire run setblock -7 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 8 65 2 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamemode adventure @p"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     8.5,
+     64,
+     0.2
+    ],
+    "yaw": 0,
+    "pitch": 8,
+    "dim": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "click",
+    "x": 320,
+    "y": 180,
+    "button": 1,
+    "action": "tap",
+    "space": "gui"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 8
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 8 65 2 minecraft:cobweb run setblock -6 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/gamemode survival @p"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 8 65 2 minecraft:air"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -4,
+     63,
+     -1
+    ],
+    "max": [
+     4,
+     63,
+     12
+    ],
+    "id": "minecraft:cobblestone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -4,
+     64,
+     -1
+    ],
+    "max": [
+     -4,
+     68,
+     12
+    ],
+    "id": "minecraft:stone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     4,
+     64,
+     -1
+    ],
+    "max": [
+     4,
+     68,
+     12
+    ],
+    "id": "minecraft:stone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -4,
+     68,
+     -1
+    ],
+    "max": [
+     4,
+     68,
+     12
+    ],
+    "id": "minecraft:stone"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -4,
+     64,
+     12
+    ],
+    "max": [
+     4,
+     68,
+     12
+    ],
+    "id": "minecraft:deepslate"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -3,
+     64,
+     3
+    ],
+    "max": [
+     -3,
+     66,
+     3
+    ],
+    "id": "minecraft:oak_fence"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     3,
+     64,
+     3
+    ],
+    "max": [
+     3,
+     66,
+     3
+    ],
+    "id": "minecraft:oak_fence"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -3,
+     67,
+     3
+    ],
+    "max": [
+     3,
+     67,
+     3
+    ],
+    "id": "minecraft:oak_planks"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 66 3 minecraft:lantern[hanging=true]"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -3,
+     64,
+     7
+    ],
+    "max": [
+     -3,
+     66,
+     7
+    ],
+    "id": "minecraft:oak_fence"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     3,
+     64,
+     7
+    ],
+    "max": [
+     3,
+     66,
+     7
+    ],
+    "id": "minecraft:oak_fence"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -3,
+     67,
+     7
+    ],
+    "max": [
+     3,
+     67,
+     7
+    ],
+    "id": "minecraft:oak_planks"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 66 7 minecraft:lantern[hanging=true]"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -3,
+     64,
+     11
+    ],
+    "max": [
+     -3,
+     66,
+     11
+    ],
+    "id": "minecraft:oak_fence"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     3,
+     64,
+     11
+    ],
+    "max": [
+     3,
+     66,
+     11
+    ],
+    "id": "minecraft:oak_fence"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "fill_blocks",
+    "min": [
+     -3,
+     67,
+     11
+    ],
+    "max": [
+     3,
+     67,
+     11
+    ],
+    "id": "minecraft:oak_planks"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 66 11 minecraft:lantern[hanging=true]"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 3 65 2 minecraft:wall_torch[facing=west]"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -3 65 5 minecraft:wall_torch[facing=east]"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -3 67 5 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -2 66 3 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 2 66 3 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 3 67 4 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 3 64 5 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -3 64 7 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 2 65 7 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -2 64 9 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 1 66 9 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 3 66 8 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -3 66 10 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 2 64 10 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock -1 65 3 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 1 65 3 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 1 64 3 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/setblock 0 65 3 minecraft:cobweb"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/time set 6000"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "select_hotbar",
+    "slot": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 40
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 20
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "teleport",
+    "pos": [
+     0.5,
+     64,
+     0.2
+    ],
+    "yaw": 0,
+    "pitch": 0,
+    "dim": 0
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 20
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "click",
+    "x": 320,
+    "y": 180,
+    "button": 1,
+    "action": "tap",
+    "space": "gui"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 4
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 3
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "frames": 6
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/screenshot?stage=final",
+   "expect_status": 200,
+   "expect_content_type": "image/png",
+   "save": "cover.png"
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "cmd",
+    "text": "/execute if block 0 65 3 minecraft:air run setblock -5 62 -15 minecraft:gold_block"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/wait",
+   "body": {
+    "ticks": 2
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/act",
+   "body": {
+    "type": "quit"
+   }
+  }
+ ],
+ "assertions": [
+  {
+   "type": "block_state",
+   "pos": [
+    -15,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if block 8 65 -8 minecraft:air"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -14,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if block 8 65 -6 minecraft:air"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -13,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if block 8 65 -4 minecraft:air"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -12,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if block 8 65 -2 minecraft:air"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -11,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if block 8 65 0 minecraft:air"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -10,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if items entity @p hotbar.0 minecraft:flint_and_steel[damage=1]"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -9,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if items entity @p hotbar.1 minecraft:torch[count=3]"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -8,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if items entity @p hotbar.4 minecraft:fire_charge[count=2]"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -7,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "unless block 8 65 -8 minecraft:fire"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -6,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if block 8 65 2 minecraft:cobweb"
+  },
+  {
+   "type": "pixel_sanity",
+   "file": "cover.png"
+  },
+  {
+   "type": "block_state",
+   "pos": [
+    -5,
+    62,
+    -15
+   ],
+   "block": "minecraft:gold_block",
+   "note": "if block 0 65 3 minecraft:air"
+  }
+ ]
+}

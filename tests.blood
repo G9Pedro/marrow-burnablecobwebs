@@ -1,0 +1,163 @@
+namespace burnablecobwebs
+
+priv const ME: u32 = 1u32
+priv const WEB: u32 = 7u32
+priv const STONE: u32 = 4u32
+
+priv fn world() -> std.sync.Shared<std.sync.Mutex<marrow.SimState>> {
+    let s: std.sync.Shared<std.sync.Mutex<marrow.SimState>> = marrow.sim_new()
+    marrow.sim_set_chunk_loaded(s, 0i32, 0i32, 0i32, true)
+    let _ = marrow.sim_add_player(s, ME, 0i32, marrow.Vec3d { x: 1.5f64, y: 64.0f64, z: 2.5f64 })
+    let none: [f32; 0] = []
+    marrow.sim_register_block_state(s, 0u32, "minecraft:air", true, marrow.BLOCK_KNOWN | marrow.BLOCK_AIR, 0.0f32, none)
+    marrow.sim_register_block_state(s, WEB, "minecraft:cobweb", true, marrow.BLOCK_KNOWN, 4.0f32, none)
+    marrow.sim_register_block_state(s, STONE, "minecraft:stone", true, marrow.BLOCK_KNOWN, 1.5f32, none)
+    provide { marrow.SimHost(s) } { marrow.WorldWrite.set_block(0i32, 1i32, 64i32, 1i32, WEB) }
+    mode(s, marrow.GAME_MODE_SURVIVAL)
+    s
+}
+
+priv fn mode(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>>, game_mode: u8) {
+    let v: marrow.PlayerVitals = marrow.player_vitals_empty()
+    v.health = 20.0f32
+    v.max_health = 20.0f32
+    v.game_mode = game_mode
+    marrow.sim_set_player_vitals(s, ME, .Some(v))
+}
+
+/// Puts `count` of `item` in hotbar slot 0 (`hand` 0) or the other hand.
+priv fn hold(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>>, hand: u8, item: str, count: i64) {
+    let stack: marrow.StackHandle = marrow.stack_handle_empty()
+    stack.key.bits = content.id_hash_full(item)
+    stack.amount = count
+    provide { marrow.SimHost(s) } {
+        let _: bool = marrow.WorldWrite.set_player_slot(ME, if hand == 0u8 { 0u16 } else { 40u16 }, stack)
+    }
+    if item == "minecraft:flint_and_steel" {
+        let none: [marrow.ItemEnchantment; 0] = []
+        let lines: [str; 0] = []
+        marrow.sim_set_player_item_details(s, ME, if hand == 0u8 { 0u16 } else { 40u16 },
+            marrow.sim_item_details_new(1u32, 0u32, 64u32, 0u64, 0u32, "", "", none, lines, "", "", lines))
+    }
+}
+
+priv fn count(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>>, slot: u16) -> i64 {
+    provide { marrow.SimHost(s) } { marrow.WorldRead.player_slot_get(ME, slot).amount }
+}
+
+/// Right click on (1, 64, 1); true when the mod took the click.
+priv fn click(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>>, hand: u8, item: str) -> bool {
+    let ev: marrow.EventContext = marrow.event_context_empty()
+    ev.player_id = ME
+    ev.hand = hand
+    ev.x = 1i32
+    ev.y = 64i32
+    ev.z = 1i32
+    ev.item_hash = if item.is_empty() { 0u64 } else { content.id_hash_full(item) }
+    marrow.sim_set_event_context(s, ev)
+    marrow.sim_set_event_cancelled(s, false)
+    provide { marrow.SimHost(s) } { on_block_interact() }
+    marrow.sim_event_cancelled(s)
+}
+
+priv fn block(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>>) -> u32 {
+    provide { marrow.SimHost(s) } { marrow.WorldRead.get_block(0i32, 1i32, 64i32, 1i32) }
+}
+
+priv fn sounds(s: std.sync.Shared<std.sync.Mutex<marrow.SimState>>) -> Vec<u64> {
+    std.sync.Shared.with_mutex<marrow.SimState, Vec<u64>>(s, |mut st: marrow.SimState| -> Vec<u64> {
+        let out: Vec<u64> = Vec.new<u64>()
+        for e in st.sounds {
+            out.push(e.sound_hash)
+        }
+        out
+    })
+}
+
+test "flint and steel burns a cobweb away and is worn by one" {
+    let s = world()
+    defer marrow.sim_close(move s)
+    hold(s, 0u8, "minecraft:flint_and_steel", 1i64)
+    assert click(s, 0u8, "minecraft:flint_and_steel")
+    assert block(s) == 0u32
+    let worn = marrow.sim_item_damages(s)
+    assert worn.len() == 1u64
+    assert worn[0u64].slot == 0u16 && worn[0u64].amount == 1u32 && worn[0u64].result.applied
+    assert count(s, 0u16) == 1i64
+    let heard = sounds(s)
+    assert heard.len() == 2u64
+    assert heard[0u64] == content.id_hash_full("minecraft:entity.generic.extinguish_fire")
+    assert heard[1u64] == content.id_hash_full("minecraft:item.flintandsteel.use")
+    let smoke = marrow.sim_spawned_particles(s)
+    assert smoke.len() == 1u64
+    assert smoke[0u64].pos.x == 1.5f64 && smoke[0u64].pos.y == 64.5f64 && smoke[0u64].pos.z == 1.5f64
+    assert smoke[0u64].count == 17u32
+}
+
+test "a fire charge in either hand is used up" {
+    let s = world()
+    defer marrow.sim_close(move s)
+    hold(s, 1u8, "minecraft:fire_charge", 3i64)
+    assert click(s, 1u8, "minecraft:fire_charge")
+    assert block(s) == 0u32
+    assert count(s, 40u16) == 2i64
+    assert marrow.sim_item_damages(s).is_empty()
+}
+
+test "a torch burns a cobweb and stays in the hand" {
+    for torch in ["minecraft:torch", "minecraft:soul_torch", "minecraft:copper_torch"] {
+        let s = world()
+        defer marrow.sim_close(move s)
+        hold(s, 0u8, torch, 5i64)
+        assert click(s, 0u8, torch)
+        assert block(s) == 0u32
+        assert count(s, 0u16) == 5i64
+        assert sounds(s).len() == 1u64
+    }
+}
+
+test "in creative the cobweb burns and nothing is used up or worn" {
+    let s = world()
+    defer marrow.sim_close(move s)
+    mode(s, marrow.GAME_MODE_CREATIVE)
+    hold(s, 0u8, "minecraft:fire_charge", 1i64)
+    assert click(s, 0u8, "minecraft:fire_charge")
+    assert block(s) == 0u32
+    assert count(s, 0u16) == 1i64
+    provide { marrow.SimHost(s) } { marrow.WorldWrite.set_block(0i32, 1i32, 64i32, 1i32, WEB) }
+    hold(s, 0u8, "minecraft:flint_and_steel", 1i64)
+    assert click(s, 0u8, "minecraft:flint_and_steel")
+    for worn in marrow.sim_item_damages(s) {
+        assert !worn.result.applied
+    }
+}
+
+test "adventure mode, spectators and protected blocks keep the cobweb and the item" {
+    let s = world()
+    defer marrow.sim_close(move s)
+    hold(s, 0u8, "minecraft:fire_charge", 2i64)
+    mode(s, marrow.GAME_MODE_ADVENTURE)
+    assert !click(s, 0u8, "minecraft:fire_charge")
+    mode(s, marrow.GAME_MODE_SPECTATOR)
+    assert !click(s, 0u8, "minecraft:fire_charge")
+    mode(s, marrow.GAME_MODE_SURVIVAL)
+    marrow.sim_set_player_may_interact(s, ME, 0i32, 1i32, 64i32, 1i32, false)
+    assert !click(s, 0u8, "minecraft:fire_charge")
+    assert block(s) == WEB
+    assert count(s, 0u16) == 2i64
+    assert sounds(s).is_empty()
+}
+
+test "other items and other blocks are left to the game" {
+    let s = world()
+    defer marrow.sim_close(move s)
+    for item in ["", "minecraft:stick", "minecraft:redstone_torch", "minecraft:lava_bucket"] {
+        assert !click(s, 0u8, item)
+    }
+    assert block(s) == WEB
+    provide { marrow.SimHost(s) } { marrow.WorldWrite.set_block(0i32, 1i32, 64i32, 1i32, STONE) }
+    hold(s, 0u8, "minecraft:flint_and_steel", 1i64)
+    assert !click(s, 0u8, "minecraft:flint_and_steel")
+    assert block(s) == STONE
+    assert marrow.sim_item_damages(s).is_empty()
+}

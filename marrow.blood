@@ -1,0 +1,20 @@
+// Unofficial Marrow port of Raik176/burnable-cobwebs (MIT).
+// Not made by, endorsed by, or affiliated with the upstream author.
+Mod {
+    id: "burnablecobwebs"
+    name: "Burnable Cobwebs (Unofficial Marrow Port)"
+    version: "0.0.1"
+    description: "Burn cobwebs away with flint and steel, a torch or a fire charge. Unofficial Marrow port of Burnable Cobwebs."
+    side: .Server
+    sdk: "^0.3.18"
+    mc: ["26.4.1"]
+    license: "MIT"
+    authors: ["G9Pedro", "Right Hand Man (upstream)"]
+    icon: "assets/burnablecobwebs/icon.png"
+    repo: "https://github.com/G9Pedro/marrow-burnablecobwebs"
+    homepage: "https://github.com/G9Pedro/marrow-burnablecobwebs"
+    issues: "https://github.com/G9Pedro/marrow-burnablecobwebs/issues"
+    caps: [.WorldRead, .WorldWrite]
+    hooks: [.BlockInteract]
+    deps: []
+}

@@ -1,0 +1,75 @@
+namespace burnablecobwebs
+
+// Right click a cobweb with a fire source and it burns away.
+// Written new in Blood after the behaviour of Raik176/burnable-cobwebs (MIT).
+
+priv const PARTICLES: u32 = 17u32
+
+priv fn h(name: str) -> u64 {
+    content.id_hash_full(name)
+}
+
+priv fn is_torch(item: u64) -> bool {
+    // The vanilla items whose block is a torch in upstream's sense. A redstone torch is not.
+    item == h("minecraft:torch") || item == h("minecraft:soul_torch") || item == h("minecraft:copper_torch")
+}
+
+priv fn play(name: str, dim: i32, pos: marrow.Vec3d, volume: f32, pitch: f32) needs { marrow.WorldWrite } {
+    let flags: u16 = marrow.encode_client_sound_flags(marrow.SOUND_SOURCE_BLOCKS, false) ?? 0u16
+    marrow.WorldWrite.play_sound(h(name), 0u64, dim, pos, volume, pitch, flags)
+}
+
+pub fn on_block_interact() needs { marrow.Core, marrow.WorldRead, marrow.WorldWrite } {
+    let ev: marrow.EventContext = marrow.Core.event_context()
+    let flint: bool = ev.item_hash == h("minecraft:flint_and_steel")
+    let charge: bool = ev.item_hash == h("minecraft:fire_charge")
+    if ev.player_id == 0u32 || !(flint || charge || is_torch(ev.item_hash)) {
+        return
+    }
+    let .Some(web) = marrow.WorldRead.block_state_id("minecraft:cobweb") else { return }
+    if marrow.WorldRead.get_block(ev.dim, ev.x, ev.y, ev.z) != web
+        || !marrow.WorldRead.player_may_interact(ev.player_id, ev.dim, ev.x, ev.y, ev.z) {
+        return
+    }
+    let mode: u8 = if marrow.WorldRead.player_vitals(ev.player_id) is .Some(v) {
+        v.game_mode
+    } else {
+        marrow.GAME_MODE_UNKNOWN
+    }
+    // Upstream lets a player in adventure mode remove the block.
+    if mode == marrow.GAME_MODE_ADVENTURE || mode == marrow.GAME_MODE_SPECTATOR {
+        return
+    }
+    // Keeps the torch from being placed and the fire from being lit beside the web.
+    marrow.Core.cancel_event()
+    marrow.WorldWrite.set_block(ev.dim, ev.x, ev.y, ev.z, 0u32)
+
+    let center: marrow.Vec3d = marrow.Vec3d {
+        x: ev.x.to_f64() + 0.5f64,
+        y: ev.y.to_f64() + 0.5f64,
+        z: ev.z.to_f64() + 0.5f64,
+    }
+    // 0.75 to 1.0 as upstream, different from web to web.
+    let spot: i64 = ev.x.to_i64() * 31i64 + ev.y.to_i64() * 17i64 + ev.z.to_i64() * 7i64
+    let mixed: i64 = (spot % 26i64 + 26i64) % 26i64
+    play("minecraft:entity.generic.extinguish_fire", ev.dim, center, 0.75f32, 0.75f32 + mixed.to_f32() * 0.01f32)
+    if flint {
+        play("minecraft:item.flintandsteel.use", ev.dim, center, 1.0f32, 1.0f32)
+    } else if charge {
+        play("minecraft:item.firecharge.use", ev.dim, center, 1.0f32, 1.0f32)
+    }
+    let spread: marrow.Vec3d = marrow.Vec3d { x: 0.25f64, y: 0.25f64, z: 0.25f64 }
+    let _: bool = marrow.WorldWrite.spawn_particle(ev.dim, h("minecraft:smoke"), center, spread, 0.0f32, PARTICLES, 0u64, 0u32)
+
+    let slot: u32 = if ev.hand == 0u8 { marrow.WorldRead.player_selected_slot(ev.player_id.to_u64()) } else { 40u32 }
+    let _: bool = marrow.WorldWrite.player_swing(ev.player_id, ev.hand)
+    if flint {
+        // Nothing in creative; Unbreaking counts.
+        let _: marrow.ItemDamageResult = marrow.WorldWrite.damage_player_item(ev.player_id, slot.to_u16(), 1u32)
+    } else if charge && mode != marrow.GAME_MODE_CREATIVE {
+        let held: marrow.StackHandle = marrow.WorldRead.player_slot_get(ev.player_id, slot.to_u16())
+        let meta: u32 = (held.aux_val & 0xFFFF_FFFFu64).to_u32()
+        let _: marrow.TransferResult = marrow.WorldWrite.player_inventory_transfer(
+            ev.player_id, slot.to_u16(), ev.item_hash, meta, -1i64, 0u16, false)
+    }
+}
